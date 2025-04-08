@@ -6,7 +6,7 @@ AI model training and inference for clothing classification, recommendation, and
 To obtain the detection model GroundingDINO and segmentation model SAM-2 model checkpoints, please follow the below steps:  
 1. Download the Grounded-SAM-2 repo from IDEA-Research  
     ```bash
-    git clone git@github.com:IDEA-Research/Grounded-SAM-2.git
+    git clone https://github.com/IDEA-Research/Grounded-SAM-2.git
     cd Grounded-SAM-2
     ```  
 2. Download the pretrained `SAM-2` checkpoints
@@ -33,3 +33,7 @@ To obtain the detection model GroundingDINO and segmentation model SAM-2 model c
 
 ### Serving and Deployment
 We use AWS SageMaker to serve the AI segmentation model.
+
+
+## Acknowledgments
+This project makes use of [Grounded-SAM-2](https://github.com/IDEA-Research/Grounded-SAM-2.git), an open-source detection and segmentation model. Thanks to its contributors for their work!  
