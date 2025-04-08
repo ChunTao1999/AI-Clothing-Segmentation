@@ -1,4 +1,4 @@
-# clothing_ai
+# Fashion Clothing AI
 AI model training and inference for clothing classification, recommendation, and other downstream tasks
 
 ## Semantic Segmentation for Outfit Items
