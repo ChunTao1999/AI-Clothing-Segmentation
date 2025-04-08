@@ -37,8 +37,8 @@ In the below, we show a demo result of the combination of pretrained GroundingDI
 | ![Input](assets/demo_images/image.png) | ![Output](assets/demo_images/image-1.png) | 
 
 ### Serving and Deployment
-We use AWS SageMaker to serve the AI segmentation model.
-
+We use AWS SageMaker to serve the AI segmentation model. Follow `sagemaker.ipynb` notebook to set up the code in AI studio page under the Sagemaker domain.  
 
 ## Acknowledgments
 This project makes use of [Grounded-SAM-2](https://github.com/IDEA-Research/Grounded-SAM-2.git), an open-source detection and segmentation model. Thanks to its contributors for their work!  
+The author referred to materials in [krishnaik06/Generative-AI-With-Cloud](https://github.com/krishnaik06/Generative-AI-With-Cloud) for setting up the SageMaker deployment for the AI model involved.
