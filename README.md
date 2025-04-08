@@ -31,6 +31,11 @@ To obtain the detection model GroundingDINO and segmentation model SAM-2 model c
 ### Inference
 [fashionpedia_test_results](https://drive.google.com/drive/folders/13za6K-OkX24lOFYLZcOJl24Aac9_jCvf?usp=sharing)   
 
+In the below, we show a demo result of the combination of pretrained GroundingDINO and SAM-2 models:  
+| Input Image | Output Image |
+|------------|------------|
+| ![Input](assets/demo_images/image.png) | ![Output](assets/demo_images/image-1.png) | 
+
 ### Serving and Deployment
 We use AWS SageMaker to serve the AI segmentation model.
 
