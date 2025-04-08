@@ -20,13 +20,13 @@ To obtain the detection model GroundingDINO and segmentation model SAM-2 model c
     bash download_ckpts.sh
     ```  
 
-### Datasets
+### Datasets  
+The dataset we used to finetune the SAM-2 model and test it on is called FashionPedia. You can find information about this dataset [here](https://fashionpedia.github.io/home/index.html). The dataset size is 48k, comprised of everyday and celebrity event fashion images annotated with segmentation masks and their associated per-mask fine-grained attributes, built upon an ontology by fashion experts containing 27 main apparel categories, 19 apparel parts, and 294 fine-grained attributes and their relationships.   
 #### Train Split
 #### Test Split
 [fashionpedia_test_images](https://drive.google.com/drive/folders/14aKySuFUMmKBpt7eNXdziyJE81m8qIqe?usp=sharing)  
 
-
-### Training
+### Training (Finetuning)
 
 ### Inference
 [fashionpedia_test_results](https://drive.google.com/drive/folders/13za6K-OkX24lOFYLZcOJl24Aac9_jCvf?usp=sharing)   
