@@ -1,4 +1,4 @@
-!pip install opencv-python-headless
+# !pip install opencv-python-headless
 import os
 import logging
 import sys
@@ -160,6 +160,7 @@ def decompress_mask(mask_data: Union[Dict, np.ndarray]) -> Optional[np.ndarray]:
     except Exception as e:
         logger.error(f"Mask decompression failed: {e}")
         return None
+        
 def load_image(image_path: str) -> np.ndarray:
     """Load and convert image to RGB."""
     image = cv2.imread(image_path)
@@ -431,8 +432,8 @@ download_from_s3(key_filenames=[truck_jpg])
 display(Image(filename=truck_jpg))
 os.makedirs("outputs/image_predictor", exist_ok=True)
 runtime_client = boto3.client('sagemaker-runtime')
-endpoint_name = "jumpstart-dft-meta-vs-sam-2-1-hiera-20250610-011421"
-img_tests = ImagePredictorTests(runtime_client, endpoint_name)
+endpoint_name = "jumpstart-dft-meta-vs-sam-2-1-hiera-20250615-003005"
+img_tests = ImagePredictorTests(runtime_client, endpoint_name, image_path="wardrobe1.jpg")
 """Test single point prompt."""
 logger.info("\n=== Testing Single Point Prompt ===")
 
