@@ -1,33 +1,33 @@
 FROM pytorch/pytorch:2.0.1-cuda11.7-cudnn8-runtime
 
-# Install dependencies
+WORKDIR /opt/program
+
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     git \
     wget \
-    build-essential \
     libopencv-dev \
     python3-opencv \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /opt/program
-
-# Install required packages
+# Install required Python packages
 RUN pip install --no-cache-dir \
     numpy \
-    Pillow \
+    pillow \
+    opencv-python \
+    matplotlib \
     addict \
     yapf \
     supervision \
-    matplotlib \
     boto3 \
     sagemaker-inference
 
 # Clone Grounded SAM2 repo
-RUN git clone https://github.com/IDEA-Research/Grounded-SAM-2.git
+RUN git clone https://github.com/IDEA-Research/Grounded-SAM-2.git /opt/program/Grounded-SAM-2
 
-# Install Grounded SAM2
+# Install Grounded SAM2 and Grounding DINO
 WORKDIR /opt/program/Grounded-SAM-2
-RUN pip install --no-cache-dir -e .
+RUN pip install -e .
 RUN pip install --no-build-isolation -e grounding_dino
 
 # Copy inference code
@@ -38,5 +38,8 @@ ENV PYTHONUNBUFFERED=TRUE
 ENV PYTHONDONTWRITEBYTECODE=TRUE
 ENV PATH="/opt/program:${PATH}"
 
-# Set entrypoint
-ENTRYPOINT ["python", "/opt/program/inference.py"]
+# Copy model config
+RUN cp /opt/program/Grounded-SAM-2/grounding_dino/groundingdino/config/GroundingDINO_SwinT_OGC.py /opt/ml/model/
+
+# Set entrypoint for SageMaker
+ENTRYPOINT ["python", "/opt/program/code/inference.py"]
