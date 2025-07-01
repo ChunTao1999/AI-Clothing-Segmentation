@@ -16,12 +16,13 @@ def encode_image(image_path):
 def decode_mask(mask_data):
     """Decode mask from base64 compressed format"""
     mask_bytes = base64.b64decode(mask_data['counts'])
-    mask_bits = np.unpackbits(mask_bytes)
+    mask_array = np.frombuffer(mask_bytes, dtype=np.uint8)  # <- ensure correct dtype
+    mask_bits = np.unpackbits(mask_array)
     h, w = mask_data['size']
     mask = mask_bits[:h*w].reshape(h, w).astype(bool)
     return mask
 
-def test_endpoint(endpoint_name, image_path, text_prompt="t-shirt. polo shirt. shirt, blouse. sweater. jacket."):
+def test_endpoint(endpoint_name, image_path, text_prompt="shirt, pants, shoes, watch, bracelet, necklace"):
     """Test the deployed SageMaker endpoint"""
     
     # Initialize SageMaker runtime client
@@ -119,10 +120,11 @@ def test_endpoint(endpoint_name, image_path, text_prompt="t-shirt. polo shirt. s
 
 if __name__ == "__main__":
     # Replace with your endpoint name and test image
-    endpoint_name = "your-endpoint-name"  # Update this!
-    image_path = "../wardrobe1.jpg"  # Update this path!
+    endpoint_name = "grounded-sam2-endpoint-1"  # Update this!
+    # image_path = "./FullSizeRender.png"  # Update this path!
+    image_path = "./wardrobe1.jpg"  # Update this path to your test image
     
-    result = test_endpoint(endpoint_name, image_path)
+    result = test_endpoint(endpoint_name, image_path, text_prompt="t-shirt. polo shirt. shirt, blouse. tunic. sweater. cardigan. jacket. vest. coat. suit jacket. blazer. dress. jumpsuit, romper. shorts. trousers, pants. jeans. overalls. skirt. leggings. socks. stockings. underwear. bra. swimsuit. scarf. tie. gloves. hat. cap. sunglasses. belt. handbag. backpack. wallet. shoes. sandals. boots. slippers. loafers. high heels. watches. jewelry. umbrella. hair accessory. other accessories. other clothing items.")
     
     if result:
         print("\nDetection Results:")
