@@ -17,7 +17,7 @@ model = Model(
     sagemaker_session=sagemaker_session,
     predictor_cls=Predictor,
     # entry_point='code/inference.py',  # 👈 This tells SageMaker what to run
-    # source_dir='code'            # 👈 This uploads code/ as /opt/ml/code
+    # source_dir='code',            # 👈 This uploads code/ as /opt/ml/code
 )
 
 # Deploy model to an endpoint
